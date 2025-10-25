@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login — SmartTasks</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <img src="images/logo.png" alt="Logo" class="auth-logo" />
+    <h1 class="brand">Smart<span>Tasks</span></h1>
+
+    <form id="loginForm" class="form" autocomplete="off" novalidate>
+      <input id="loginUser" type="text" placeholder="Username" required />
+      <input id="loginPass" type="password" placeholder="Password" required />
+      <button type="submit" class="btn primary">Login</button>
+    </form>
+
+    <p class="muted">Don't have an account? <a href="register.html">Register</a></p>
+  </main>
+
+  <!-- loader (spinner) -->
+  <div id="loader" class="loading-overlay" aria-hidden="true">
+    <div class="spinner" role="status" aria-hidden="true"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

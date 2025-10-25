@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard — SmartTasks</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dash-page">
+  <!-- header -->
+  <header class="header">
+    <div class="left">
+      <button id="menuBtn" class="icon-btn" aria-label="Menu">☰</button>
+      <button id="hamburgerPin" class="icon-btn" title="Pin sidebar">📌</button>
+    </div>
+
+    <div class="center">
+      <img src="images/logo.png" alt="Logo" class="header-logo" />
+      <div class="brand-title">Smart<span>Tasks</span></div>
+    </div>
+
+    <div class="right">
+      <div class="clock">
+        <div id="dateDisplay" class="date"></div>
+        <div id="timeDisplay" class="time"></div>
+      </div>
+      <button id="searchBtn" class="icon-btn" aria-label="Search">🔍</button>
+    </div>
+  </header>
+
+  <!-- overlay -->
+  <div id="overlay" class="overlay" aria-hidden="true"></div>
+
+  <!-- sidebar -->
+  <aside id="sideMenu" class="side-menu" aria-hidden="true">
+    <h3>Menu</h3>
+    <button id="completedBtn" class="menu-btn">✅ Completed</button>
+    <button id="trashBtn" class="menu-btn">🗑️ Trash</button>
+    <hr />
+    <button id="logoutBtn" class="menu-btn logout">🚪 Logout</button>
+  </aside>
+
+  <!-- popups -->
+  <div id="searchPopup" class="popup" aria-hidden="true">
+    <div class="popup-inner">
+      <input id="searchBar" placeholder="Search tasks..." />
+      <div class="popup-actions"><button id="closeSearch" class="btn">Close</button></div>
+    </div>
+  </div>
+
+  <div id="completedPopup" class="popup" aria-hidden="true">
+    <div class="popup-inner">
+      <h3>Completed</h3>
+      <ul id="completedList" class="popup-list"></ul>
+      <div class="popup-actions">
+        <button id="clearCompleted" class="btn">Clear</button>
+        <button id="backCompleted" class="btn">Back</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="trashPopup" class="popup" aria-hidden="true">
+    <div class="popup-inner">
+      <h3>Trash</h3>
+      <ul id="trashList" class="popup-list"></ul>
+      <div class="popup-actions">
+        <button id="recoverTasks" class="btn">Recover</button>
+        <button id="clearTrash" class="btn">Clear</button>
+        <button id="backTrash" class="btn">Back</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- main -->
+  <main class="main">
+    <section class="add-row">
+      <input id="taskInput" type="text" placeholder="Task title" class="input-text" />
+      <select id="categorySelect" class="select">
+        <option value="Work">Work</option>
+        <option value="Personal">Personal</option>
+        <option value="School">School</option>
+        <option value="Other">Other</option>
+        <option value="__custom">Custom...</option>
+      </select>
+      <input id="customCategory" class="input-text hidden" type="text" placeholder="Custom category" />
+      <input id="dueInput" type="datetime-local" class="input-date" />
+      <button id="addBtn" class="btn add-btn" title="Add task">＋</button>
+    </section>
+
+    <section class="cards">
+      <h3>Tasks</h3>
+      <ul id="taskList" class="task-list"></ul>
+    </section>
+  </main>
+
+  <!-- loader (spinner) -->
+  <div id="loader" class="loading-overlay" aria-hidden="true">
+    <div class="spinner" role="status" aria-hidden="true"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
